@@ -4,7 +4,7 @@ import 'package:to_dont_list/objects/food_item.dart';
 import 'package:to_dont_list/widgets/food_list_item.dart';
 
 void main() {
-  testWidgets('FoodListItem shows name and calories as its title',
+    testWidgets('FoodListItem shows the name and the calories separately',
       (tester) async {
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
@@ -15,7 +15,8 @@ void main() {
       ),
     ));
 
-    expect(find.text('Banana (105 cal)'), findsOneWidget);
+        expect(find.text('Banana'), findsOneWidget);
+        expect(find.text('105 cal'), findsOneWidget);
   });
 
   testWidgets('FoodListItem shows the abbreviation in a CircleAvatar',
